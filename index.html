@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>命盤紀事｜2026 占卜紀錄</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&display=swap');
+
+:root{
+  --bg: #fbfaf7;
+  --panel: #ffffff;
+  --panel-line: rgba(154,116,42,0.28);
+  --gold: #a5792e;
+  --gold-soft: #8a6425;
+  --rune: #a1503a;
+  --rune-soft: #8c4530;
+  --text: #2b2820;
+  --text-dim: #5c5847;
+  --text-faint: #7d7864;
+}
+
+*{box-sizing:border-box;}
+
+html,body{
+  margin:0;
+  padding:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Noto Serif TC', serif;
+}
+
+body{
+  background-image:
+    radial-gradient(ellipse 800px 500px at 50% -10%, rgba(201,169,97,0.08), transparent 60%),
+    radial-gradient(ellipse 600px 600px at 90% 30%, rgba(176,107,82,0.06), transparent 60%);
+}
+
+.wrap{
+  max-width:720px;
+  margin:0 auto;
+  padding:0 28px 120px;
+}
+
+/* ---------- Hero ---------- */
+.hero{
+  position:relative;
+  padding:96px 0 64px;
+  text-align:center;
+  overflow:hidden;
+}
+
+.chart-motif{
+  position:absolute;
+  top:-40px;
+  left:50%;
+  transform:translateX(-50%);
+  width:520px;
+  height:520px;
+  opacity:0.55;
+  pointer-events:none;
+}
+
+.hero-label{
+  font-family:'Cormorant Garamond', serif;
+  font-style:italic;
+  font-size:16px;
+  letter-spacing:0.08em;
+  color:var(--gold-soft);
+  position:relative;
+  margin-bottom:18px;
+}
+
+.hero h1{
+  position:relative;
+  font-size:44px;
+  font-weight:700;
+  letter-spacing:0.12em;
+  margin:0 0 20px;
+  line-height:1.4;
+  color:var(--text);
+}
+
+.hero h1 span{
+  color:var(--gold);
+}
+
+.hero-sub{
+  position:relative;
+  font-size:15px;
+  color:var(--text-dim);
+  line-height:2;
+  max-width:420px;
+  margin:0 auto;
+}
+
+.hero-meta{
+  position:relative;
+  margin-top:36px;
+  display:flex;
+  justify-content:center;
+  gap:28px;
+  font-family:'Cormorant Garamond', serif;
+  font-style:italic;
+  font-size:15px;
+  color:var(--text-faint);
+}
+
+/* ---------- Divider ---------- */
+.divider{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  margin:64px 0 36px;
+}
+.divider::before, .divider::after{
+  content:"";
+  flex:1;
+  height:1px;
+  background:linear-gradient(to right, transparent, var(--panel-line), transparent);
+}
+.divider .mark{
+  font-size:13px;
+  color:var(--gold-soft);
+  opacity:0.8;
+}
+
+/* ---------- Section ---------- */
+section.block{
+  margin-bottom:8px;
+}
+
+.section-eyebrow{
+  font-family:'Cormorant Garamond', serif;
+  font-style:italic;
+  font-size:16px;
+  color:var(--gold-soft);
+  margin-bottom:8px;
+}
+
+.section-title{
+  font-size:26px;
+  font-weight:600;
+  letter-spacing:0.04em;
+  margin:0 0 22px;
+  color:var(--text);
+}
+
+.lede{
+  font-size:15.5px;
+  line-height:2.05;
+  color:var(--text-dim);
+  margin-bottom:28px;
+}
+
+/* ---------- 命格卡 ---------- */
+.chart-tags{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-bottom:28px;
+}
+.chart-tag{
+  border:1px solid var(--panel-line);
+  padding:8px 16px;
+  border-radius:2px;
+  font-size:14px;
+  color:var(--gold-soft);
+  background:rgba(201,169,97,0.05);
+}
+
+.card{
+  background:var(--panel);
+  border:1px solid var(--panel-line);
+  padding:26px 28px;
+  margin-bottom:16px;
+  border-radius:3px;
+}
+
+.card h3{
+  margin:0 0 12px;
+  font-size:17px;
+  font-weight:600;
+  color:var(--gold-soft);
+  display:flex;
+  align-items:baseline;
+  gap:10px;
+}
+
+.card h3 .idx{
+  font-family:'Cormorant Garamond', serif;
+  font-style:italic;
+  font-size:14px;
+  color:var(--text-faint);
+}
+
+.card p{
+  margin:0;
+  font-size:15px;
+  line-height:1.95;
+  color:var(--text);
+}
+
+/* ---------- 小提醒表格 ---------- */
+.affinity{
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  gap:1px;
+  background:var(--panel-line);
+  border:1px solid var(--panel-line);
+  margin:8px 0 30px;
+}
+.affinity div{
+  background:var(--panel);
+  padding:18px 14px;
+  text-align:center;
+}
+.affinity .label{
+  font-family:'Cormorant Garamond', serif;
+  font-style:italic;
+  font-size:14px;
+  color:var(--gold-soft);
+  display:block;
+  margin-bottom:6px;
+}
+.affinity .desc{
+  font-size:13.5px;
+  color:var(--text-dim);
+  line-height:1.6;
+}
+
+/* ---------- 盧恩 ---------- */
+.rune-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+  margin-bottom:12px;
+}
+@media(max-width:520px){
+  .rune-grid{grid-template-columns:1fr;}
+}
+
+.rune-card{
+  background:var(--panel);
+  border:1px solid rgba(176,107,82,0.3);
+  padding:24px 22px;
+  border-radius:3px;
+  position:relative;
+}
+.rune-glyph{
+  font-size:38px;
+  color:var(--rune-soft);
+  line-height:1;
+  margin-bottom:12px;
+  font-family:'Cormorant Garamond', serif;
+}
+.rune-name{
+  font-family:'Cormorant Garamond', serif;
+  font-style:italic;
+  font-size:17px;
+  color:var(--rune-soft);
+  margin-bottom:4px;
+}
+.rune-name .rev{
+  color:var(--text-faint);
+  font-size:13px;
+}
+.rune-cn{
+  font-size:14px;
+  color:var(--text-faint);
+  margin-bottom:12px;
+}
+.rune-desc{
+  font-size:14px;
+  line-height:1.85;
+  color:var(--text-dim);
+}
+
+.rune-synth{
+  border-left:2px solid var(--rune);
+  padding:4px 0 4px 20px;
+  margin-top:24px;
+  font-size:15px;
+  line-height:2;
+  color:var(--text);
+}
+
+/* ---------- 建議清單 ---------- */
+.advice-list{
+  list-style:none;
+  padding:0;
+  margin:0 0 28px;
+}
+.advice-list li{
+  position:relative;
+  padding:14px 0 14px 26px;
+  border-bottom:1px solid var(--panel-line);
+  font-size:15px;
+  line-height:1.9;
+  color:var(--text);
+}
+.advice-list li:last-child{border-bottom:none;}
+.advice-list li::before{
+  content:"◆";
+  position:absolute;
+  left:0;
+  top:16px;
+  font-size:8px;
+  color:var(--gold);
+}
+
+/* ---------- 摘要收尾 ---------- */
+.closing{
+  margin-top:70px;
+  padding:40px 32px;
+  text-align:center;
+  border:1px solid var(--panel-line);
+  background:linear-gradient(180deg, rgba(201,169,97,0.05), transparent);
+  border-radius:3px;
+}
+.closing .mark{
+  font-size:20px;
+  color:var(--gold);
+  margin-bottom:16px;
+}
+.closing p{
+  font-size:15px;
+  line-height:2.1;
+  color:var(--text-dim);
+  max-width:460px;
+  margin:0 auto;
+}
+
+.footnote{
+  text-align:center;
+  margin-top:36px;
+  font-family:'Cormorant Garamond', serif;
+  font-style:italic;
+  font-size:13px;
+  color:var(--text-faint);
+  letter-spacing:0.05em;
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <svg class="chart-motif" viewBox="0 0 520 520" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="260" cy="260" r="230" fill="none" stroke="#c9a961" stroke-width="0.6" opacity="0.5"/>
+      <circle cx="260" cy="260" r="160" fill="none" stroke="#c9a961" stroke-width="0.6" opacity="0.4"/>
+      <g stroke="#c9a961" stroke-width="0.5" opacity="0.35">
+        <line x1="260" y1="30" x2="260" y2="490"/>
+        <line x1="30" y1="260" x2="490" y2="260"/>
+        <line x1="97" y1="97" x2="423" y2="423"/>
+        <line x1="97" y1="423" x2="423" y2="97"/>
+        <line x1="180" y1="45" x2="340" y2="475"/>
+        <line x1="45" y1="180" x2="475" y2="340"/>
+        <line x1="45" y1="340" x2="475" y2="180"/>
+        <line x1="180" y1="475" x2="340" y2="45"/>
+      </g>
+      <g fill="#ddc78f" opacity="0.7">
+        <circle cx="260" cy="30" r="2"/>
+        <circle cx="260" cy="490" r="2"/>
+        <circle cx="30" cy="260" r="2"/>
+        <circle cx="490" cy="260" r="2"/>
+        <circle cx="97" cy="97" r="1.6"/>
+        <circle cx="423" cy="423" r="1.6"/>
+        <circle cx="97" cy="423" r="1.6"/>
+        <circle cx="423" cy="97" r="1.6"/>
+      </g>
+    </svg>
+    <div class="hero-label">divination record · 2026</div>
+    <h1>命盤紀事<br><span>迷惘之中，看見方向</span></h1>
+    <p class="hero-sub">
+      這份紀錄結合紫微斗數與盧恩符文兩套系統，<br>
+      整理今天為<strong style="color:var(--gold-soft);font-weight:600;">余宣</strong>解讀的內容，<br>
+      關於工作、抉擇與感情的當下處境。
+    </p>
+    <div class="hero-meta">
+      <span>命宮｜武曲在辰</span>
+      <span>·</span>
+      <span>輔星｜文昌 · 鈴星</span>
+    </div>
+  </div>
+
+  <!-- 現況 -->
+  <section class="block">
+    <div class="section-eyebrow">the situation</div>
+    <h2 class="section-title">妳正站在的路口</h2>
+    <p class="lede">
+      總公司在大陸，台灣分公司是妳加入後才成立的新單位；老闆長期不在現場，決策反覆不定，公司眼看著要收掉。與此同時，家裡一直希望妳去考捷運，求一份穩定，但妳心裡更嚮往外面的世界，曾經想去打工度假，卻因為這份工作而擱下了。畢業後走過三間公司，沒有一間真正落地——這樣的不穩定，其實不是妳的問題，而是妳正走在一段還沒完成的過渡期裡。
+    </p>
+  </section>
+
+  <div class="divider"><span class="mark">✦</span></div>
+
+  <!-- 命格 -->
+  <section class="block">
+    <div class="section-eyebrow">natal chart</div>
+    <h2 class="section-title">命格解讀：武曲在辰</h2>
+    <div class="chart-tags">
+      <span class="chart-tag">武曲入辰宮</span>
+      <span class="chart-tag">文昌同宮</span>
+      <span class="chart-tag">鈴星同宮</span>
+    </div>
+
+    <div class="card">
+      <h3>性格底色 <span class="idx">temperament</span></h3>
+      <p>武曲坐命，責任感重、做事務實，看不慣拖泥帶水，對隨便交差的人事會有明顯的「厭蠢」情緒。但這股剛硬底下，情緒其實需要一個出口——學會順流，而不是每件事都靠意志力硬扛，是這一世比較重要的功課。</p>
+    </div>
+
+    <div class="card">
+      <h3>在乎的人 <span class="idx">attachment</span></h3>
+      <p>對身邊的人容易過度重視，也因此容易被牽絆住。離開家裡、往外發展，反而是讓自己走得更好的方向，只是這個「離開」需要妳自己先想清楚，不是逃避，而是選擇。</p>
+    </div>
+
+    <div class="card">
+      <h3>口舌是非 <span class="idx">speech</span></h3>
+      <p>命格中帶有口舌是非的徵兆，說話盡量收斂，少講負面的話。說者無心，聽者卻可能對號入座，這點在職場尤其要留意。</p>
+    </div>
+
+    <div class="card">
+      <h3>文昌加持 <span class="idx">study & travel</span></h3>
+      <p>本命帶文昌星，考運天生加分，出國生活的桃花運勢也不錯。文憑對妳的人生走向是真正有用的資產，有機會的話，多去考試、多拿一張證照或學歷，會是划算的投資。</p>
+    </div>
+  </section>
+
+  <div class="divider"><span class="mark">✦</span></div>
+
+  <!-- 人際能量 -->
+  <section class="block">
+    <div class="section-eyebrow">a small strategy</div>
+    <h2 class="section-title">與不同世代相處的訣竅</h2>
+    <p class="lede">命盤上看,妳跟長輩的磁場天生比較不順,而同輩、晚輩則相對合拍。合作、共事時可以把這點放進考量。</p>
+    <div class="affinity">
+      <div>
+        <span class="label">Elders</span>
+        <div class="desc">長輩｜大妳三歲以上<br>能量偏弱，磨合較多</div>
+      </div>
+      <div>
+        <span class="label">Peers</span>
+        <div class="desc">平輩｜正負三歲內<br>相處融洽，合作順暢</div>
+      </div>
+      <div>
+        <span class="label">Younger</span>
+        <div class="desc">晚輩｜三歲以下<br>能量很好，特別合拍</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"><span class="mark">✦</span></div>
+
+  <!-- 事業 -->
+  <section class="block">
+    <div class="section-eyebrow">career</div>
+    <h2 class="section-title">事業：挑對人，比挑對公司更重要</h2>
+
+    <div class="card">
+      <h3>父親宮 <span class="idx">太陽陀羅 · 地空地劫</span></h3>
+      <p>妳的父親宮出現太陽陀羅與地空地劫，對應到職場，就是「主管、老闆要挑」。尤其若對方所在的產業比較灰色地帶，越容易牽扯糾紛或意外。能事先打聽對方底細的話，盡量打聽。整體而言男女主管沒有太大差別，但女性主管會相對更合適一些。</p>
+    </div>
+
+    <div class="card">
+      <h3>財運走勢 <span class="idx">outlook</span></h3>
+      <p>財運會隨著年紀增長越來越好，這件事可以放心，不用因為眼前的不穩定就過度焦慮。</p>
+    </div>
+
+    <div class="card">
+      <h3>合夥與家庭 <span class="idx">partnership</span></h3>
+      <p>若要合夥，適合找女生一起做。工作能不能穩定，跟父親的關係有很深的連結。另外，不建議與兄弟姊妹一起買房，牽涉到金錢容易影響感情。虛歲43到52歲之間，是妳創業運勢最旺的一段時期。</p>
+    </div>
+  </section>
+
+  <div class="divider"><span class="mark">✦</span></div>
+
+  <!-- 盧恩 -->
+  <section class="block">
+    <div class="section-eyebrow">runes</div>
+    <h2 class="section-title">盧恩符文：關於這份工作</h2>
+    <p class="lede">針對「同行是否會有人想挖角、換公司」抽出四張符文：</p>
+
+    <div class="rune-grid">
+      <div class="rune-card">
+        <div class="rune-glyph">ᛞ</div>
+        <div class="rune-name">Dagaz</div>
+        <div class="rune-cn">白晝符文</div>
+        <div class="rune-desc">轉變即將發生，一個階段正在切換到下一個階段。</div>
+      </div>
+      <div class="rune-card">
+        <div class="rune-glyph">ᛖ</div>
+        <div class="rune-name">Ehwaz</div>
+        <div class="rune-cn">馬符文</div>
+        <div class="rune-desc">移動、轉換跑道，過程會相對順利、沒有太多阻力。</div>
+      </div>
+      <div class="rune-card">
+        <div class="rune-glyph">ᛏ<span class="rev">（逆位）</span></div>
+        <div class="rune-name">Teiwaz <span class="rev">reversed</span></div>
+        <div class="rune-cn">戰神符文（逆位）</div>
+        <div class="rune-desc">競爭意識與衝勁不足，比較沒有拚勁去主動爭取或突破。</div>
+      </div>
+      <div class="rune-card">
+        <div class="rune-glyph">ᛜ</div>
+        <div class="rune-name">Ingwaz</div>
+        <div class="rune-cn">豐饒符文</div>
+        <div class="rune-desc">趨於安定、蓄積能量，但也容易停在原地、不想再動。</div>
+      </div>
+    </div>
+
+    <p class="rune-synth">四張牌合起來看：很快會有同行的人願意找妳過去，但那會是一份「平平的」工作——佛系、舒適圈、不上不下。它不是壞選擇，只是提前告訴妳，這條路的天花板大概在哪裡。</p>
+  </section>
+
+  <div class="divider"><span class="mark">✦</span></div>
+
+  <!-- 2026 -->
+  <section class="block">
+    <div class="section-eyebrow">2026 outlook</div>
+    <h2 class="section-title">2026年：開創大於維持</h2>
+    <ul class="advice-list">
+      <li>今年的主旋律是嘗試，不是守成。各種機會都可以多接觸看看，不必急著替每件事想好變現的方式。</li>
+      <li>去體驗生活本身，比起急著看到成果更重要——這一年播的種，不一定今年收。</li>
+      <li>捷運考試代表的「穩定」不是錯的選項，但如果心裡真正嚮往的是外面的世界，這一年是適合去嘗試、去確認的時機，而不是先把門關上。</li>
+    </ul>
+  </section>
+
+  <div class="divider"><span class="mark">✦</span></div>
+
+  <!-- 感情 -->
+  <section class="block">
+    <div class="section-eyebrow">relationships</div>
+    <h2 class="section-title">感情：業力較深的一段功課</h2>
+    <p class="lede">感情這條線上，命盤顯示業力牽連比較深。建議可以誦念《普門品》，作為安定心緒、維繫良好姻緣的方式，也是這段時間給自己的一種照顧。</p>
+  </section>
+
+  <div class="closing">
+    <div class="mark">✦</div>
+    <p>妳現在的不穩定，不是妳做錯了什麼，是這條路本來就還在鋪。命盤和符文都指向同一件事：這一年適合去嘗試、去體驗，而不是急著在一個還沒確定的地方紮根。方向感會慢慢回來的。</p>
+  </div>
+
+  <div class="divider"><span class="mark">✦</span></div>
+
+  <div class="closing" style="border-color:rgba(176,107,82,0.35); background:linear-gradient(180deg, rgba(176,107,82,0.06), transparent);">
+    <div class="mark" style="color:var(--rune-soft);">✦</div>
+    <p>最後想跟余宣說一聲謝謝——謝謝妳特地買了麻辣王子辣條給麵包學長，這份心意，永生難忘。</p>
+  </div>
+
+  <div class="footnote">紫微斗數 × 盧恩符文 — 占卜紀錄僅供參考，人生的選擇最終仍在妳手上</div>
+
+</div>
+</body>
+</html>
